@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Tamil Kavithai — Kavithai Image Studio</title>
+<meta content="Create Tamil kavithai and shareable kavithai images locally." name="description"/>
+<link href="./kavithai.svg" rel="icon" type="image/png"/>
+<meta content="#101412" name="theme-color"/>
+<meta property="og:image" content="https://mskian.github.io/kavithai-studio/og-image.png" />
+<meta property="og:image:secure_url" content="https://mskian.github.io/kavithai-studio/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="kavitha studio — Illustrated message generator" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mskian.github.io/kavithai-studio/og-image.png" />
+<meta name="twitter:image:alt" content="kavitha studio — Illustrated message generator" />
+<meta content="no-referrer" name="referrer"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;600;700&amp;family=Baloo+Thambi+2:wght@400;600;700&amp;family=Catamaran:wght@400;600;700&amp;family=Hind+Madurai:wght@400;600;700&amp;family=Meera+Inimai&amp;family=Mukta+Malar:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="./fonts/fonts.css"/>
+</head>
+<body>
+<main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+<header class="mb-6 flex items-center justify-between gap-3">
+<div>
+<h1>தமிழ் கவிதை</h1><span></span>
+<p>Tamil Kavithai · Kavithai Image Studio</p>
+</div>
+<button id="reset" type="button">
+<svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 12a9 9 0 1 1 9 9 9 9 0 0 1-6.7-3">
+</path>
+<path d="M3 3v9h9">
+</path>
+</svg>
+     Reset
+    </button>
+</header>
+<div class="layout grid gap-5 lg:grid-cols-[360px_minmax(0,1fr)]">
+<section aria-label="Settings" class="panel controls">
+<label for="message">Kavithai (1–600 words) <output id="count">
+</output>
+</label>
+<textarea id="message" maxlength="24000" rows="8"></textarea>
+
+<div>
+<label for="character">
+        Character
+       </label>
+<select id="character"><option value="none">No illustration</option>
+</select>
+</div>
+
+
+<label>
+      Illustration
+     </label>
+<div aria-label="Choose illustration" class="characters" id="characters" role="group">
+</div>
+<section aria-label="Custom illustration" class="ascii-controls">
+<label for="customUpload">Custom illustration</label>
+<input accept="image/png,image/jpeg,image/webp" aria-describedby="uploadHelp" hidden="" id="customUpload" type="file"/>
+<button aria-describedby="uploadHelp" aria-label="Upload custom illustration" id="uploadTrigger" title="Upload custom illustration" type="button">
+<svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"></path>
+<path d="m3 16 5-5 4 4 3-3 6 6M16 5l3-3 3 3M19 2v8"></path>
+<circle cx="8.5" cy="7.5" r="1.5"></circle>
+</svg>
+</button>
+<p id="uploadHelp">PNG, JPEG or WebP, up to 5 MiB, 4096 px per side and 8 megapixels. <strong class="upload-tip">Transparent illustrations work best for recoloring.</strong> Images are resized to 768 px maximum and kept in this tab only. Select Original color to preserve colors.</p>
+<button hidden="" id="removeUpload" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6M10 10v6m4-6v6"></path></svg> Remove custom illustration</button>
+</section>
+
+
+
+<label for="artSize">
+      Illustration size
+      <output id="artSizeValue">
+</output>
+</label>
+<input id="artSize" max="75" min="20" type="range"/>
+<label for="width">Kavithai box width (%) <output id="widthValue">
+</output>
+</label>
+<input id="width" max="100" min="25" type="range"/><label for="height">Kavithai box height (%) <output id="heightValue"></output></label><input id="height" max="100" min="20" type="range"/><label for="boxStyle">Kavithai box style</label><select id="boxStyle"><option value="border">Border</option><option value="soft">Soft fill</option><option value="cowsay">Cowsay</option><option value="none">Text only</option></select>
+<label for="theme">
+      Color scheme
+     </label>
+<select id="theme">
+</select>
+<label for="iconColor">
+      Illustration color
+     </label>
+<select id="iconColor">
+<option value="match">
+       Match theme
+      </option>
+<option value="original">
+       Original
+      </option>
+<option value="white">
+       White
+      </option>
+<option value="custom">
+       Custom
+      </option>
+</select>
+<div hidden="" id="customIconColorRow">
+<label for="customIconColor">
+       Custom illustration color
+      </label>
+<input id="customIconColor" type="color" value="#ffffff"/>
+</div>
+<label for="format">
+      Canvas format
+     </label>
+<select id="format">
+<option value="portrait">
+       Post · 1080 × 1350
+      </option>
+<option value="square">
+       Square · 1080 × 1080
+      </option>
+<option value="story">
+       Story / Reels · 1080 × 1920
+      </option>
+<option value="og">
+       Social OG · 1200 × 630
+      </option>
+<option value="banner">
+       Banner · 1920 × 1080
+      </option>
+</select>
+<label for="textOpacity">
+      Text opacity
+      <output id="textOpacityValue">
+</output>
+</label>
+<input id="textOpacity" max="100" min="0" type="range"/>
+<label for="artOpacity">
+      Illustration opacity
+      <output id="artOpacityValue">
+</output>
+</label>
+<input id="artOpacity" max="100" min="0" type="range"/>
+<input id="tx" type="hidden"/>
+<input id="ty" type="hidden"/>
+<input id="ax" type="hidden"/>
+<input id="ay" type="hidden"/>
+<button id="positions" type="button">
+<svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3">
+</path>
+</svg>
+      Reset positions
+     </button>
+<label for="font">
+      Font
+     </label>
+<select id="font"><option>Noto Sans Tamil</option><option>Anek Tamil</option><option>Noto Serif Tamil</option><option>Catamaran</option><option>Hind Madurai</option><option>Mukta Malar</option><option>Baloo Thambi 2</option><option>Meera Inimai</option></select>
+<label for="size">
+      Font size (px)
+      <output id="sizeValue">
+</output>
+</label>
+<input id="size" max="160" min="12" type="range"/>
+<label for="lineHeight">Line height <output id="lineHeightValue">1.4</output></label>
+<input id="lineHeight" min="1" max="2.5" step="0.1" value="1.4" type="range"/>
+<label for="fitMode">Font sizing</label>
+<select id="fitMode"><option value="auto">Auto fit (up to selected size)</option><option value="manual">Exact size</option></select>
+<p>Exact size previews the selected font size. Enlarge the box or reduce padding if text overflows; PNG export requires all text to fit.</p>
+<label for="padding">
+      Padding (px)
+      <output id="paddingValue">
+</output>
+</label>
+<input id="padding" max="120" min="0" type="range"/>
+<label for="align">
+      Alignment
+     </label>
+<select id="align">
+<option value="left">
+       Left
+      </option>
+<option value="center">
+       Center
+      </option>
+<option value="right">
+       Right
+      </option>
+</select>
+<label for="weight">
+      Font weight
+     </label>
+<select id="weight">
+<option value="400">
+       Regular
+      </option>
+<option value="600">
+       Semibold
+      </option>
+<option value="700">
+       Bold
+      </option>
+</select>
+</section>
+<section aria-label="Output" class="panel preview">
+<div class="flex items-center justify-between gap-2">
+<h2>
+       Live preview
+      </h2>
+<span id="dimensions">
+</span>
+</div>
+<div class="stage">
+<canvas aria-label="Tamil kavithai image preview" id="canvas" tabindex="0">
+</canvas>
+</div>
+<div class="actions">
+<button id="copy">
+<svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="12" rx="2" width="12" x="8" y="8">
+</rect>
+<path d="M4 16V6a2 2 0 0 1 2-2h10">
+</path>
+</svg> Copy kavithai</button>
+<button class="primary" id="png">
+<svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4">
+</path>
+</svg>
+       Download PNG
+      </button>
+</div>
+
+<p>Drag the kavithai box or illustration (Alt-drag selects an overlapping illustration). Use arrow keys for precision. Resize the box using width and height controls.</p>
+<p id="fontStatus" role="status">
+</p><button hidden="" id="retryFont" type="button">Retry selected font</button>
+</section>
+</div>
+<footer>
+<p>
+     Open source · Browser-only processing · No trackers
+    </p>
+<p>
+     Illustration from flaticon.com
+    </p>
+<section aria-label="Privacy and disclaimer" class="legal">
+<h2>
+      Privacy
+     </h2>
+<p>Text and illustrations are processed locally. Text and preferences are saved in local storage; custom images stay in this tab. Google Fonts may receive ordinary font requests, not your poem. No analytics or application backend.</p>
+<h2>
+      Disclaimer
+     </h2>
+<p>Independent kavithai studio. MIT covers original code only. Illustrations have separate licensing and attribution requirements. Verify permission before publishing or redistributing artwork. Software provided as is.</p>
+</section>
+</footer>
+<div aria-atomic="true" aria-live="polite" hidden="" id="notice" role="status"></div>
+</main>
+<script src="/src/main.ts" type="module">
+</script>
+</body>
+</html>
