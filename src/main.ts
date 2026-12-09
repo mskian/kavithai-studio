@@ -317,7 +317,6 @@ function draw(target: HTMLCanvasElement, s: ReturnType<typeof settings>, img: HT
     const y = by + Math.max(pad, (bh - layout.rows.length * layout.step) / 2);
     layout.rows.forEach((line, i) => c.fillText(line, x, y + (i + .5) * layout.step));
     c.restore();
-    // Paint the illustration last so box fills and text cannot hide it.
     if (img && s.character !== 'none' && art.w > 0 && art.h > 0) {
         c.save();
         c.globalAlpha = s.artOpacity;
