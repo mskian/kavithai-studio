@@ -257,8 +257,6 @@ function draw(target: HTMLCanvasElement, s: ReturnType<typeof settings>, img: HT
         const ah = aw / ratio;
         const ix = clamp(w * s.ax - aw / 2, margin, w - margin - aw);
         const iy = clamp(h * s.ay - ah / 2, margin, h - margin - ah);
-        c.globalAlpha = s.artOpacity;
-        c.drawImage(tintIcon(s.character, img, s.iconColor), ix, iy, aw, ah);
         art = { x: ix / w, y: iy / h, w: aw / w, h: ah / h };
     }
     c.globalAlpha = 1;
@@ -319,6 +317,13 @@ function draw(target: HTMLCanvasElement, s: ReturnType<typeof settings>, img: HT
     const y = by + Math.max(pad, (bh - layout.rows.length * layout.step) / 2);
     layout.rows.forEach((line, i) => c.fillText(line, x, y + (i + .5) * layout.step));
     c.restore();
+    // Paint the illustration last so box fills and text cannot hide it.
+    if (img && s.character !== 'none' && art.w > 0 && art.h > 0) {
+        c.save();
+        c.globalAlpha = s.artOpacity;
+        c.drawImage(tintIcon(s.character, img, s.iconColor), art.x * w, art.y * h, art.w * w, art.h * h);
+        c.restore();
+    }
     if (preview) hit = { text: { x: bx / w, y: by / h, w: bw / w, h: bh / h }, art };
     return layout;
 }
@@ -348,12 +353,13 @@ canvas.addEventListener('pointerdown', e => {
         return;
     const p = point(e);
     const contains = (r: Rect) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
-    if (contains(hit.art) && (e.altKey || !contains(hit.text)))
+    const onArt = hit.art.w > 0 && hit.art.h > 0 && contains(hit.art);
+    const onText = contains(hit.text);
+    // Hit-test in reverse paint order; Alt allows selecting the box underneath.
+    if (onArt && !(e.altKey && onText))
         selected = 'art';
-    else if (contains(hit.text))
+    else if (onText)
         selected = 'text';
-    else if (contains(hit.art))
-        selected = 'art';
     else
         return;
     const r = hit[selected];
